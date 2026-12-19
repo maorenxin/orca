@@ -13,6 +13,7 @@ import {
   agentChildRowDetailText
 } from '@/components/agent/status/agent-child-row-text'
 import { compareWorkerDockEntries } from '../../../../../../shared/orchestration/dock/worker-dock'
+import { withoutServerCitationMarkersInMarkdown } from '../../../../../../shared/markdown/server-citation-markers'
 import { backgroundTaskRowStopId } from '../../../../../../shared/agent-status/presentation/background-tasks/background-task-roster'
 import { structuredSessionBackgroundTaskGroups } from './background-task-roster'
 import { useWorkerDockStructuralValue } from './dock/NativeChatWorkerDockFrame'
@@ -170,7 +171,11 @@ export function NativeChatBackgroundTasksStatus(liveProps: {
             changedAt: view?.settledAt ?? row.firstObservedAt ?? null,
             startedAt: row.firstObservedAt || null,
             reason:
-              state === 'failed' || state === 'unexpected' ? (view?.lastMessage ?? null) : null,
+              state === 'failed' || state === 'unexpected'
+                ? view?.lastMessage
+                  ? withoutServerCitationMarkersInMarkdown(view.lastMessage)
+                  : null
+                : null,
             settlement: null,
             resultId: null,
             stoppable: backgroundTaskRowStopId(row, props.supportsTaskStop) !== null,

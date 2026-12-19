@@ -38,6 +38,7 @@ export function MobileAutomationRunInstructions({
       {whole ? (
         <MobileNativeChatMarkdown
           content={instructions}
+          sanitizeServerCitations={false}
           rangeSelectable
           textScale={prose.fontSize / markdownStyles.paragraph.fontSize}
         />

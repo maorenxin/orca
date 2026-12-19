@@ -36,6 +36,7 @@ export function MobileNativeChatQuestionText({
   return (
     <View style={style}>
       <MobileNativeChatMarkdown
+        sanitizeServerCitations
         content={content}
         rangeSelectable={rangeSelectable}
         tone={title ? 'strong' : tone}

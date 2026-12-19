@@ -30,6 +30,7 @@ import { isOwnBotHome } from '../../../../../../shared/bots/bot-home-of'
 import { isBotGroupMemberSession } from '../../../../../../shared/bots/bot-group'
 import { isBotAttentionSilenced } from '../../../../../../shared/bot-notifications'
 import { isQuietBotResult, quietBotResultText } from '../../../../../../shared/bot-quiet-result'
+import { withoutServerCitationMarkersInMarkdown } from '../../../../../../shared/markdown/server-citation-markers'
 import { agentSessionPendingQuestionFields } from '../../../../../../shared/notifications/agent-turn-notification-fields'
 import { getStructuredAgentSessionStatusFeed } from '@/runtime/native-chat/status/structured-agent-session-status-feed'
 import { isWorktreeNotificationDeliveryMuted } from '@/attention/worktree-notification-mute'
@@ -257,9 +258,11 @@ function dispatchStructuredAttention(
             : {}),
           ...(rawLastAssistantMessage
             ? (() => {
-                const text = isBotSession
-                  ? quietBotResultText(rawLastAssistantMessage).trim()
-                  : rawLastAssistantMessage
+                const text = withoutServerCitationMarkersInMarkdown(
+                  isBotSession
+                    ? quietBotResultText(rawLastAssistantMessage).trim()
+                    : rawLastAssistantMessage
+                )
                 return text ? { agentLastAssistantMessage: text } : {}
               })()
             : {}),

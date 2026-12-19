@@ -16,6 +16,7 @@ import {
 import type { AgentStatusEntry } from '../contracts/agent-status-types'
 import type { AgentSubagentSnapshot } from '../contracts/agent-status-subagent-snapshot'
 import { childName } from './agent-child-row-name'
+import { withoutServerCitationMarkersInMarkdown } from '../../markdown/server-citation-markers'
 
 /** What a child row says beside its name. Surfaces format it; they never decide it. */
 export type AgentChildRowDetail =
@@ -134,7 +135,7 @@ function roleDetail(source: AgentChildRowDetailSource): AgentChildRowDetail | nu
 }
 
 function messageOrRole(source: AgentChildRowDetailSource): AgentChildRowDetail | null {
-  const text = source.lastMessage?.trim()
+  const text = withoutServerCitationMarkersInMarkdown(source.lastMessage?.trim() ?? '')
   return text ? { kind: 'message', text } : roleDetail(source)
 }
 

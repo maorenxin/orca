@@ -1,5 +1,6 @@
 import { createMarkdownFenceTracker } from '../../../markdown/markdown-fence-scanner'
 import { replaceInlineCodeSpans } from '../../../markdown/markdown-inline-code-spans'
+import { withoutServerCitationMarkersInMarkdown } from '../../../markdown/server-citation-markers'
 
 /** Longer lines are cut: the row truncates far sooner, and the whole line is its button's name. */
 const PREVIEW_MAX_CHARS = 200
@@ -14,7 +15,7 @@ export type AgentMessagePreviewLine = {
 /** A message between agents as its folded row shows it: the first line with words, Markdown marks
  *  dropped, on one line. */
 export function agentMessagePreviewLine(text: string): AgentMessagePreviewLine {
-  const whole = text.trim()
+  const whole = withoutServerCitationMarkersInMarkdown(text).trim()
   const fences = createMarkdownFenceTracker()
   for (const raw of whole.split('\n')) {
     const line = raw.trim()

@@ -15,6 +15,7 @@ import {
   normalizePromptField
 } from '../../../shared/agent-status/contracts/agent-status-field-normalization'
 import { stripQuietBotMarker } from '../../../shared/bot-quiet-result'
+import { withoutServerCitationMarkersInMarkdown } from '../../../shared/markdown/server-citation-markers'
 import {
   readAgentSessionFailureFact,
   type AgentSessionFailureFact
@@ -181,7 +182,9 @@ export function readJournalSqlRequestStatus(
       })
     : { assistant, quietAnswer: false }
   const lastAssistantMessage = normalizeOptionalField(
-    botSession ? stripQuietBotMarker(resolved.assistant) : resolved.assistant,
+    withoutServerCitationMarkersInMarkdown(
+      botSession ? stripQuietBotMarker(resolved.assistant) : resolved.assistant
+    ),
     AGENT_STATUS_MAX_FIELD_LENGTH
   )
   return {

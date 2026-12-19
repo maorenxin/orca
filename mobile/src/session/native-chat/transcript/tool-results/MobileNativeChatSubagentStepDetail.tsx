@@ -49,13 +49,25 @@ export function MobileNativeChatSubagentStepDetail({
       {prompt ? (
         <>
           <Text style={[styles.sheetSection, meta]}>{t('chat.toolSheet.asked', 'Asked')}</Text>
-          <MobileNativeChatMarkdown {...prose} content={prompt} tone="reply" rangeSelectable />
+          <MobileNativeChatMarkdown
+            sanitizeServerCitations
+            {...prose}
+            content={prompt}
+            tone="reply"
+            rangeSelectable
+          />
         </>
       ) : null}
       {answer ? (
         <>
           <Text style={[styles.sheetSection, meta]}>{t('chat.toolSheet.answer', 'Answer')}</Text>
-          <MobileNativeChatMarkdown {...prose} content={answer} tone="reply" rangeSelectable />
+          <MobileNativeChatMarkdown
+            sanitizeServerCitations
+            {...prose}
+            content={answer}
+            tone="reply"
+            rangeSelectable
+          />
         </>
       ) : null}
       {/* Even with no answer parsed from the head, the sheet says there is more to load. */}

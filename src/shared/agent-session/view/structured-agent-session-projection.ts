@@ -47,6 +47,7 @@ import {
   agentSessionCurrentContextRows
 } from '../conversation-context/agent-session-context-clear'
 import { nativeChatStatusTurnOutcome } from '../../native-chat/transcript/continuation/native-chat-orca-stop-cut'
+import { withoutServerCitationMarkersInMarkdown } from '../../markdown/server-citation-markers'
 
 /** Anchor truncation markers at the end so body lookalikes remain content. */
 const BOUNDED_TEXT_MARKERS = [
@@ -237,7 +238,9 @@ export function projectStructuredAgentSessionStatusState(
     : undefined
   const workingSends = status === 'working' ? submissions : []
   const lastAssistantMessage = normalizeOptionalField(
-    currentStructuredAgentSessionAnswer(items, workingSends, bodyOf, botSession, currentFence),
+    withoutServerCitationMarkersInMarkdown(
+      currentStructuredAgentSessionAnswer(items, workingSends, bodyOf, botSession, currentFence)
+    ),
     AGENT_STATUS_MAX_FIELD_LENGTH
   )
   const latestRequest = latestStructuredAgentSessionRequest(items, submissions, bodyOf)

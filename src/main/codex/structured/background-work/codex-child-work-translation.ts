@@ -9,6 +9,7 @@ import {
 import { readRecord, readString, readTextContent } from '../../app-server/codex-item-field-readers'
 import type { CodexThreadItem } from '../items/codex-thread-item-identity'
 import { sliceAtCodeUnitLimit } from '../../../../shared/text/surrogate-safe-text-slice'
+import { withoutServerCitationMarkersInMarkdown } from '../../../../shared/markdown/server-citation-markers'
 
 /** Raw provider text kept for a record; admission folds it to its own one-line bound. */
 export const CODEX_CHILD_WORK_TEXT_MAX_CHARS = 2_048
@@ -64,9 +65,11 @@ export function codexToolCallEnded(method: string, item: CodexThreadItem): boole
 }
 
 export function codexChildMessageText(item: CodexThreadItem): string | undefined {
-  return item.type === 'agentMessage'
-    ? bounded(readString(item, 'text') ?? readTextContent(item, 'content'))
-    : undefined
+  if (item.type !== 'agentMessage') {
+    return undefined
+  }
+  const text = readString(item, 'text') ?? readTextContent(item, 'content')
+  return text === null ? undefined : bounded(withoutServerCitationMarkersInMarkdown(text))
 }
 
 export function codexChildTurnOutcome(state: NativeChatSubagentState): AgentChildWorkOutcome {

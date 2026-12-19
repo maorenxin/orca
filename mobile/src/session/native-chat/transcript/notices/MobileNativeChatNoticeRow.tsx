@@ -276,6 +276,7 @@ export function MobileNativeChatNoticeRow({
         <View style={styles.card}>
           <Text style={styles.planTitle}>{copy.plan}</Text>
           <MobileNativeChatMarkdown
+            sanitizeServerCitations
             content={notice.text}
             rangeSelectable
             textScale={fontScale}

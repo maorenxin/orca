@@ -121,6 +121,7 @@ export function Prose({
       return text ? (
         <MobileNativeChatMarkdown
           content={text}
+          sanitizeServerCitations={false}
           tone="userMessage"
           slackMentions={slackMentions}
           // Where text selection is inline, long-press opens the message's menu instead, so it can't select.
@@ -134,6 +135,7 @@ export function Prose({
     return (
       <MobileNativeChatMarkdownRowKeyContext.Provider value={rowKey}>
         <MobileNativeChatMarkdown
+          sanitizeServerCitations
           content={
             renderVisual && (growing || revealing)
               ? withoutPendingNativeChatVisualDirectiveTail(text)

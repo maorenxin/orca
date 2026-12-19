@@ -80,6 +80,7 @@ export function MobileBotItemQuestionLines({
         ) : (
           // A decision's question is unique within its ask.
           <MobileNativeChatMarkdown
+            sanitizeServerCitations
             key={decision.question}
             content={decision.question}
             tone={waiting && !answers[index] ? 'strong' : 'muted'}

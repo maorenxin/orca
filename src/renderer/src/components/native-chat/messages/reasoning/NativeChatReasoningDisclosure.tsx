@@ -2,6 +2,7 @@ import { ChevronRight } from 'lucide-react'
 import { NativeChatCodeBlock } from '../../markdown/code/NativeChatCodeBlock'
 import { NativeChatMarkdown } from '../../markdown/NativeChatMarkdown'
 import { NativeChatPacedMarkdown } from '../../markdown/NativeChatPacedMarkdown'
+import { withoutServerCitationMarkersInMarkdown } from '../../../../../../shared/markdown/server-citation-markers'
 
 /** Bound reasoning height so expanded streaming output cannot grow the transcript indefinitely. */
 export function NativeChatReasoningBody({
@@ -18,6 +19,7 @@ export function NativeChatReasoningBody({
   /** The reasoning row's saved journal revision, while it streams. */
   savedRevision?: number
 }): React.JSX.Element {
+  const displayMarkdown = withoutServerCitationMarkersInMarkdown(markdown)
   const markdownProps = {
     variant: 'document' as const,
     className: 'text-sm',
@@ -35,12 +37,12 @@ export function NativeChatReasoningBody({
         <NativeChatPacedMarkdown
           {...markdownProps}
           rowKey={rowKey}
-          content={markdown}
+          content={displayMarkdown}
           streaming={streaming}
           savedRevision={savedRevision}
         />
       ) : (
-        <NativeChatMarkdown {...markdownProps} content={markdown} streaming={streaming} />
+        <NativeChatMarkdown {...markdownProps} content={displayMarkdown} streaming={streaming} />
       )}
     </div>
   )

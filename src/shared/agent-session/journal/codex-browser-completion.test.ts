@@ -92,4 +92,10 @@ describe('Codex browser completion surfaces', () => {
     // Status preview, notifications and the resume record all read this summary field.
     expect(projectStructuredAgentSessionStatusSummary(items).lastAssistantMessage).toBe('All set.')
   })
+
+  it('keeps OpenAI server citation markers out of status previews', () => {
+    const marker = '\u{e200}cite\u{e202}turn742765search6\u{e202}turn742765search1\u{e201}'
+    const items = [codexMessage('Check the docs', 'user'), codexMessage(`All set. ${marker}`)]
+    expect(projectStructuredAgentSessionStatusSummary(items).lastAssistantMessage).toBe('All set.')
+  })
 })

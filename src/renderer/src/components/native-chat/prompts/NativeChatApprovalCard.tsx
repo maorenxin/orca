@@ -16,6 +16,7 @@ import {
 } from '../../../../../shared/agent-session/requests/prompts/agent-session-approval-subject'
 import { NativeChatCodeBlock } from '../markdown/code/NativeChatCodeBlock'
 import type { ChatApproval } from '../../../../../shared/native-chat/input/native-chat-interactive-prompt'
+import { withoutServerCitationMarkersInMarkdown } from '../../../../../shared/markdown/server-citation-markers'
 import { NativeChatPromptCollapseToggle } from './NativeChatPromptCollapse'
 import {
   PROMPT_CARD_FOCUS_TARGET_SELECTOR,
@@ -330,7 +331,7 @@ export function NativeChatApprovalCard({
                   {isPlanApprovalSubject(approval.subject) ? (
                     <div data-native-chat-approval-plan="true">
                       <NativeChatMarkdown
-                        content={approval.subject.text}
+                        content={withoutServerCitationMarkersInMarkdown(approval.subject.text)}
                         variant="document"
                         className="text-sm text-chat-foreground"
                         renderCodeBlock={NativeChatCodeBlock}

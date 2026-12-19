@@ -2,6 +2,7 @@ import { getAgentRowPrimaryText } from '../../../src/shared/agent-status/present
 import { formatAgentToolPreviewLine } from '../../../src/shared/agent-status/presentation/agent-tool-preview'
 import { formatAgentTypeLabel } from '../../../src/shared/agent-status/presentation/agent-type-label'
 import { withoutNativeChatVisualDirectiveLines } from '../../../src/shared/native-chat/visuals/native-chat-visual-directive'
+import { withoutServerCitationMarkersInMarkdown } from '../../../src/shared/markdown/server-citation-markers'
 import {
   type ComposedSearchQuery,
   includesComposedSearchText
@@ -34,7 +35,11 @@ type AgentPreviewSource = Pick<RuntimeWorktreeAgentRow, 'prompt'> & {
 
 function lastMessage(agent: AgentPreviewSource): string {
   const message = agent.lastAssistantMessage
-  return message ? oneLine(withoutNativeChatVisualDirectiveLines(message)) : ''
+  return message
+    ? oneLine(
+        withoutServerCitationMarkersInMarkdown(withoutNativeChatVisualDirectiveLines(message))
+      )
+    : ''
 }
 
 /**

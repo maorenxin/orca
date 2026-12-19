@@ -6,6 +6,7 @@ import {
   toolUpdate
 } from '../../tool-input-preview'
 import { deriveInteractivePrompt } from '../../interactive-tool'
+import { withoutServerCitationMarkersInMarkdown } from '../../../markdown/server-citation-markers'
 
 export function extractCodexToolFields(
   eventName: unknown,
@@ -34,7 +35,10 @@ export function extractCodexToolFields(
   if (eventName === 'Stop') {
     const message = readString(hookPayload, 'last_assistant_message')
     if (message) {
-      return { lastAssistantMessage: message }
+      const cleaned = withoutServerCitationMarkersInMarkdown(message)
+      if (cleaned) {
+        return { lastAssistantMessage: cleaned }
+      }
     }
   }
   return {}

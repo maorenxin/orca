@@ -48,6 +48,7 @@ export function MobileAgentMessageSheetBody({
       {attachments}
       {body ? (
         <MobileNativeChatMarkdown
+          sanitizeServerCitations
           content={body}
           tone="reply"
           rangeSelectable

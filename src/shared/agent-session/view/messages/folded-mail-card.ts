@@ -11,6 +11,10 @@ import { BACKGROUND_WAKE_SENDER } from '../../../orchestration/mailbox/backgroun
 import { collapseRepeatedReplyPrefixes } from '../../../orchestration/mailbox/reply-subject'
 import { agentMessageSavedKind } from './agent-message-presentation'
 import { mailPayloadDisplayText } from './mail-payload-display-text'
+import {
+  withoutServerCitationMarkers,
+  withoutServerCitationMarkersInMarkdown
+} from '../../../markdown/server-citation-markers'
 
 export const FOLDED_MAIL_ICON_LIMIT = 5
 
@@ -142,7 +146,9 @@ function extractMailItemFields(
   }
   const limit = shortened && text.endsWith('…') ? text.length - 1 : text.length
   const rawSubject = sliceRange(text, member.content.subject, limit, shortened)
-  const subject = rawSubject ? collapseRepeatedReplyPrefixes(rawSubject).trim() : ''
+  const subject = rawSubject
+    ? withoutServerCitationMarkers(collapseRepeatedReplyPrefixes(rawSubject).trim())
+    : ''
   const type = rawSubject !== null ? extractMessageType(text, member.content.subject[0]) : null
   const bodyParts: string[] = []
   const rawBody = sliceRange(text, member.content.body, limit, shortened)
@@ -157,7 +163,7 @@ function extractMailItemFields(
   return {
     type,
     subject,
-    body: bodyParts.join('\n\n')
+    body: withoutServerCitationMarkersInMarkdown(bodyParts.join('\n\n'))
   }
 }
 

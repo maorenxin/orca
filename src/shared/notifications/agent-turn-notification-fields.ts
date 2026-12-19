@@ -11,6 +11,7 @@ import { parseAskFromStatus } from '../native-chat/input/native-chat-ask'
 import { parseNativeChatApprovalEnvelope } from '../native-chat/input/approvals/native-chat-approval-envelope'
 import type { AgentSessionStatusSummary } from '../agent-session/agent-session-wire'
 import type { NotificationDispatchRequest } from './notification-settings-types'
+import { withoutServerCitationMarkersInMarkdown } from '../markdown/server-citation-markers'
 
 type AgentTurnRow = AgentMainAgentVerdictSource &
   Partial<
@@ -45,6 +46,9 @@ export function agentTurnNotificationFields(
   const agentType = row ? row.agentType : turnState ? titleAgentType : null
   const outcome = row ? agentMainAgentVerdict(row) : null
   const pendingPrompt = row ? agentPendingPrompt(row) : undefined
+  const lastAssistantMessage = row?.lastAssistantMessage
+    ? withoutServerCitationMarkersInMarkdown(row.lastAssistantMessage)
+    : undefined
   return {
     ...(turnState ? { agentState: turnState } : {}),
     ...(agentType ? { agentType } : {}),
@@ -53,7 +57,7 @@ export function agentTurnNotificationFields(
     ...(row?.toolName ? { agentToolName: row.toolName } : {}),
     ...(row?.toolInput ? { agentToolInput: row.toolInput } : {}),
     ...(pendingPrompt ? { agentPendingPrompt: pendingPrompt } : {}),
-    ...(row?.lastAssistantMessage ? { agentLastAssistantMessage: row.lastAssistantMessage } : {})
+    ...(lastAssistantMessage ? { agentLastAssistantMessage: lastAssistantMessage } : {})
   }
 }
 

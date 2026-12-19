@@ -24,8 +24,11 @@ vi.mock('../../preferences/native-chat-text-settings', () => ({
   useNativeChatProseText: () => ({ textScale: 1, lineSpacing: 1 })
 }))
 vi.mock('./MobileNativeChatMarkdown', () => ({
-  MobileNativeChatMarkdown: ({ content }: { content: string }) =>
-    createElement('MobileNativeChatMarkdown', { content })
+  MobileNativeChatMarkdown: ({
+    content,
+    ...props
+  }: { content: string } & Record<string, unknown>) =>
+    createElement('MobileNativeChatMarkdown', { content, ...props })
 }))
 vi.mock('../../../../components/markdown/blocks/MobileMarkdownRemoteImageGate', () => ({
   MobileMarkdownRemoteImageGate: 'MobileMarkdownRemoteImageGate'
@@ -91,5 +94,25 @@ describe('MobileNativeChatProse sent text attachments', () => {
         .map((node) => node.children)
     ).toEqual([['quarterly report 2.pdf']])
     expect(mobileNativeChatDisplayCopyText(message)).toBe(raw)
+  })
+
+  it('opts human-authored messages out of server citation cleanup', () => {
+    const marker = '\u{e200}cite\u{e202}turn742765search6\u{e202}turn742765search1\u{e201}'
+    const raw = `Explain ${marker} literally`
+    const message = renderSent(raw)
+
+    const markdown = renderer!.root.find((node) => String(node.type) === 'MobileNativeChatMarkdown')
+    expect(markdown.props.content).toBe(raw)
+    expect(markdown.props.sanitizeServerCitations).toBe(false)
+    expect(mobileNativeChatDisplayCopyText(message)).toBe(raw)
+  })
+
+  it('opts assistant prose into server citation cleanup', () => {
+    const raw = 'Done. '
+    act(() => {
+      renderer = create(<Prose block={{ type: 'text', text: raw }} text={raw} fontScale={1} />)
+    })
+    const markdown = renderer!.root.find((node) => String(node.type) === 'MobileNativeChatMarkdown')
+    expect(markdown.props.sanitizeServerCitations).toBe(true)
   })
 })

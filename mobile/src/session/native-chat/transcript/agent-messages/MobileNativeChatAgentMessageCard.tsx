@@ -247,6 +247,7 @@ const MobileSingleAgentMessageCard = memo(function MobileSingleAgentMessageCard(
                       </View>
                       {earlierText.trim() ? (
                         <MobileNativeChatMarkdown
+                          sanitizeServerCitations
                           content={earlierText}
                           rangeSelectable
                           {...prose}

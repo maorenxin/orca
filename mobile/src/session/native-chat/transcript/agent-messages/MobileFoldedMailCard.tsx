@@ -121,6 +121,7 @@ export const MobileFoldedMailCard = memo(function MobileFoldedMailCard({
           ))}
           {!folded.hasSubjects ? (
             <MobileNativeChatMarkdown
+              sanitizeServerCitations
               content={text}
               rangeSelectable
               {...prose}
@@ -257,6 +258,7 @@ function MobileFoldedMailItemRow({
       {hasBody && bodyOpen ? (
         <View style={styles.itemBody}>
           <MobileNativeChatMarkdown
+            sanitizeServerCitations
             content={item.body}
             rangeSelectable
             {...prose}

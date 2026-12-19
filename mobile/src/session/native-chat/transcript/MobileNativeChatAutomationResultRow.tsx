@@ -41,7 +41,12 @@ export function MobileNativeChatAutomationResultRow({
       disclosureKey={`automation-result:${note.runId}`}
       fontScale={fontScale}
     >
-      <MobileNativeChatMarkdown content={note.result} rangeSelectable {...prose} />
+      <MobileNativeChatMarkdown
+        sanitizeServerCitations
+        content={note.result}
+        rangeSelectable
+        {...prose}
+      />
       <Text style={[styles.caption, scaledType(typography.metaSize, fontScale, 4)]}>
         {(note.readWith !== undefined ? COPY.read : cleared ? COPY.cleared : COPY.notRead).replace(
           '{{name}}',

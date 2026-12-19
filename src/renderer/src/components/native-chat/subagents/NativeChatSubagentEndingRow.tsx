@@ -3,6 +3,7 @@ import { cn } from '@/lib/class-names'
 import type { NativeChatTextBlock } from '../../../../../shared/native-chat/native-chat-types'
 import { NativeChatMarkdown } from '../markdown/NativeChatMarkdown'
 import { NativeChatCodeBlock } from '../markdown/code/NativeChatCodeBlock'
+import { withoutServerCitationMarkersInMarkdown } from '../../../../../shared/markdown/server-citation-markers'
 import { NATIVE_CHAT_SUBAGENT_FAILURE_PRESENTATION } from './native-chat-subagent-ending'
 
 /** A subagent's last word in its sheet: its reply under "Result", or its error under "Failed". */
@@ -29,7 +30,7 @@ export function NativeChatSubagentEndingRow({
       </h3>
       <NativeChatMarkdown
         rowKey={messageId === undefined ? undefined : `subagent-ending:${messageId}`}
-        content={block.text}
+        content={withoutServerCitationMarkersInMarkdown(block.text)}
         variant="document"
         renderCodeBlock={NativeChatCodeBlock}
         className="text-sm text-chat-foreground"

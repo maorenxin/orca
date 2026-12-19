@@ -16,6 +16,7 @@ import type {
 import { formatNativeChatDuration } from '../../../../../shared/native-chat/transcript/turns/native-chat-turn-status'
 import { NativeChatMarkdown } from '../markdown/NativeChatMarkdown'
 import { NativeChatCodeBlock } from '../markdown/code/NativeChatCodeBlock'
+import { withoutServerCitationMarkersInMarkdown } from '../../../../../shared/markdown/server-citation-markers'
 import { NativeChatEventRow } from '../messages/events/NativeChatEventRow'
 import { NativeChatEventOpenButton } from '../messages/events/NativeChatEventOpenButton'
 import {
@@ -98,7 +99,7 @@ function NativeChatSubagentRow({
             {details.text ? <p>{details.text}</p> : null}
             {details.result ? (
               <NativeChatMarkdown
-                content={details.result}
+                content={withoutServerCitationMarkersInMarkdown(details.result)}
                 variant="document"
                 renderCodeBlock={NativeChatCodeBlock}
                 className="text-sm"

@@ -246,6 +246,28 @@ describe('foldedMailCard', () => {
     expect(foldedMailSenderLabel(makeSender('term_abc', null), null, 'an agent')).toBe('an agent')
   })
 
+  it('cleans provider citation markers after slicing mail subjects and bodies', () => {
+    const marker = '\u{e200}cite\u{e202}turn0search0\u{e201}'
+    const { blocks, from } = buildFoldedPayload(
+      [makeSender('term_beta', 'Worker Beta', { agent: 'codex' })],
+      [
+        {
+          id: 'm1',
+          from: 'term_beta',
+          type: 'status',
+          subject: `Done ${marker}`,
+          body: `First line ${marker}\n\nSecond line.`
+        },
+        { id: 'm2', from: 'term_beta', type: 'status', subject: 'Second subject' }
+      ]
+    )
+    const model = foldedMailCard(blocks, from)!
+    expect(model.firstSubject).toBe('Done ')
+    expect(model.items[0]!.subject).toBe('Done ')
+    expect(model.items[0]!.body).toBe('First line \n\nSecond line.')
+    expect(model.items[1]!.subject).toBe('Second subject')
+  })
+
   it('handles pointer-only folded batches with no content ranges', () => {
     const from: AgentMessageSource = {
       kind: 'agent',

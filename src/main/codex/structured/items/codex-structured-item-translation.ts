@@ -27,6 +27,11 @@ import { codexFileChangePatch } from './codex-file-change-patch'
 import { readRecord, readString, readTextContent } from '../../app-server/codex-item-field-readers'
 import type { CodexThreadItem } from './codex-thread-item-identity'
 import { journalReasoningBody } from '../../../native-chat/agent-session-journal/item-lifecycle/journal-reasoning-row'
+import { withoutServerCitationMarkersInMarkdown } from '../../../../shared/markdown/server-citation-markers'
+
+function codexMessageText(item: CodexThreadItem, text: string): string {
+  return item.type === 'agentMessage' ? withoutServerCitationMarkersInMarkdown(text) : text
+}
 
 export function codexMessageBlocks(item: CodexThreadItem): NativeChatBlock[] {
   const text =
@@ -34,7 +39,7 @@ export function codexMessageBlocks(item: CodexThreadItem): NativeChatBlock[] {
       ? (readString(item, 'text') ?? readTextContent(item, 'content'))
       : readString(item, 'text')
   if (text !== null) {
-    return [{ type: 'text', text }]
+    return [{ type: 'text', text: codexMessageText(item, text) }]
   }
   const content = item.content
   if (!Array.isArray(content)) {
@@ -47,7 +52,7 @@ export function codexMessageBlocks(item: CodexThreadItem): NativeChatBlock[] {
     }
     const partText = readString(part as Record<string, unknown>, 'text')
     if (partText !== null) {
-      blocks.push({ type: 'text', text: partText })
+      blocks.push({ type: 'text', text: codexMessageText(item, partText) })
       continue
     }
     const record = part as Record<string, unknown>
@@ -281,7 +286,7 @@ export function codexStreamingMessageBody(text: string): AgentJournalItemBody {
   return {
     kind: 'message',
     role: 'assistant',
-    blocks: [{ type: 'text', text }]
+    blocks: [{ type: 'text', text: withoutServerCitationMarkersInMarkdown(text) }]
   }
 }
 

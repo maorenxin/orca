@@ -59,7 +59,7 @@ export function MobileNativeChatPermissionContext({
       ) : null}
       {isPlanApprovalSubject(permission.subject) ? (
         <View>
-          <MobileNativeChatMarkdown content={permission.subject.text} />
+          <MobileNativeChatMarkdown sanitizeServerCitations content={permission.subject.text} />
           {permission.subject.filePath ? (
             <Text style={styles.planFile}>
               {t('chat.permission.planFile', 'Plan file: {{filePath}}', {

@@ -76,6 +76,11 @@ describe('agentMessagePreviewLine', () => {
     })
   })
 
+  it('drops OpenAI server citation markers before taking the line', () => {
+    const marker = '\u{e200}cite\u{e202}turn742765search6\u{e202}turn742765search1\u{e201}'
+    expect(agentMessagePreviewLine(`Done. ${marker}`)).toEqual({ line: 'Done.', more: false })
+  })
+
   it('has no line for an empty or code-only message', () => {
     expect(agentMessagePreviewLine('')).toEqual({ line: '', more: false })
     expect(agentMessagePreviewLine('```\nx = 1\n```')).toEqual({

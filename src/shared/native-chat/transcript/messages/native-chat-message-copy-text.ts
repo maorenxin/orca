@@ -3,14 +3,18 @@ import { deriveNativeChatRowContent } from '../row-content/native-chat-row-conte
 import { withoutSentImagePromptMarkers } from '../images/native-chat-sent-image-prompt-markers'
 import { nativeChatBlocksInOwnWords } from '../pending-sends/native-chat-stopped-before-start'
 import { withoutNativeChatVisualDirectiveLines } from '../../visuals/native-chat-visual-directive'
+import { withoutServerCitationMarkersInMarkdown } from '../../../markdown/server-citation-markers'
 
 /** What a message's Copy action copies: its words, less any agent visual lines. */
 export function nativeChatMessageCopyText(
-  message: Pick<NativeChatMessage, 'role' | 'blocks'>,
+  message: Pick<NativeChatMessage, 'role' | 'blocks' | 'from'>,
   stoppedLabel?: string
 ): string {
   const { markdown } = deriveNativeChatRowContent(
     nativeChatBlocksInOwnWords(withoutSentImagePromptMarkers(message), stoppedLabel)
   )
-  return message.role === 'user' ? markdown : withoutNativeChatVisualDirectiveLines(markdown)
+  const text = message.role === 'user' ? markdown : withoutNativeChatVisualDirectiveLines(markdown)
+  return message.role === 'user' && !message.from
+    ? text
+    : withoutServerCitationMarkersInMarkdown(text)
 }

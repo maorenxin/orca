@@ -7,6 +7,7 @@ import {
 import { agentNoUpdateLabel, type AgentRowState } from './agent-row-decay-state'
 import { formatAgentToolPreview } from './agent-row-tool-preview'
 import { agentVerdictStatusLine } from './agent-verdict-status-line'
+import { withoutServerCitationMarkersInMarkdown } from '../../markdown/server-citation-markers'
 
 export type CompactAgentStatusEntry = Parameters<typeof agentVerdictStatusLine>[0] &
   Parameters<typeof formatAgentToolPreview>[0] &
@@ -54,5 +55,6 @@ export function compactAgentStatusLine(args: {
   if (presentation.message) {
     return presentation.message
   }
-  return (args.lastAssistantMessage ?? entry.lastAssistantMessage?.trim()) || null
+  const message = args.lastAssistantMessage ?? entry.lastAssistantMessage?.trim()
+  return (message && withoutServerCitationMarkersInMarkdown(message)) || null
 }

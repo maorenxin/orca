@@ -26,6 +26,7 @@ import { MobileNativeChatElapsed } from './MobileNativeChatElapsed'
 import { MobileNativeChatSubagentSheet } from './MobileNativeChatSubagentSheet'
 import { formatNativeChatDuration } from '../../../../../../src/shared/native-chat/transcript/turns/native-chat-turn-status'
 import { mobileNativeChatFirstSentence } from '../tool-results/mobile-native-chat-step-words'
+import { withoutServerCitationMarkersInMarkdown } from '../../../../../../src/shared/markdown/server-citation-markers'
 import { useMobileTranslation } from '../../../../i18n/use-mobile-translation'
 import type { Translate } from '../../../../i18n/mobile-i18n'
 import { themedStyleSheet, useThemedStyles } from '../../../../theme/themed-styles'
@@ -43,7 +44,9 @@ function subagentDetails(
 ): { text: string; markdown: boolean; facts: string } | null {
   const working = normalizeSubagentState(agent.state) === 'working'
   // What it said keeps its Markdown, links included; what it is doing is plain.
-  const text = (working ? subagentEntryDetail(agent) : agent.lastMessage?.trim()) ?? ''
+  const text = withoutServerCitationMarkersInMarkdown(
+    (working ? subagentEntryDetail(agent) : agent.lastMessage?.trim()) ?? ''
+  )
   const facts = [
     subagentRoleLabel(agent.agentType, t),
     subagentEntryRunsOn(agent, mobileNativeChatSessionOptionSay(t)),
@@ -77,7 +80,9 @@ function SubagentRow({
   const result =
     state === 'working'
       ? null
-      : mobileNativeChatFirstSentence(subagentMessageText(agent.lastMessage ?? '') ?? '')
+      : mobileNativeChatFirstSentence(
+          subagentMessageText(withoutServerCitationMarkersInMarkdown(agent.lastMessage ?? '')) ?? ''
+        )
   const workStartedAt = subagentWorkStartedAt(agent)
   // A finished agent shows how long it took only when both ends were recorded, and says "done" only
   // when it completed; a stopped, idle or unverified one says its state.

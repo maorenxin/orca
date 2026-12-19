@@ -137,6 +137,7 @@ export function MobileNativeChatReasoningBody({
     >
       <MobileNativeChatLongPressContent onLongPress={onLongPress} style={styles.reasoning}>
         <MobileNativeChatMarkdown
+          sanitizeServerCitations
           content={markdown}
           streaming={streaming}
           rangeSelectable

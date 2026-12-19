@@ -2,7 +2,7 @@
 
 import { acpSteerCommandText } from '../requests/acp-command-text'
 import { personTypistOf, type PersonTypist } from '../journal/agent-journal-typed-by'
-import { agentMessageDisplayText } from './messages/agent-message-display-text'
+import { agentMessageTranscriptText } from './messages/agent-message-display-text'
 import { readAutomationRunMessage } from '../../automations/automation-run-message'
 import { queuedMessageEditableText } from '../../native-chat/input/queued-messages/queued-message-edit'
 import {
@@ -195,7 +195,7 @@ export function projectQueuedMessageCards(
       get displayText() {
         return (
           run?.automation.name ??
-          (from ? (agentMessageDisplayText(message.body.blocks, from) ?? content.text) : undefined)
+          (from ? agentMessageTranscriptText(message.body.blocks, from) : undefined)
         )
       },
       state: message.state,

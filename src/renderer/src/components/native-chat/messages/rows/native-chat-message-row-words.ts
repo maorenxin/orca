@@ -7,6 +7,7 @@ import { withoutSentImagePromptMarkers } from '../../../../../../shared/native-c
 import { nativeChatBlocksInOwnWords } from '../../../../../../shared/native-chat/transcript/pending-sends/native-chat-stopped-before-start'
 import { nativeChatStoppedBeforeStartLabel } from './native-chat-stopped-before-start-row'
 import type { Translate } from '../../../../i18n/use-translate'
+import { withoutServerCitationMarkersInMarkdown } from '../../../../../../shared/markdown/server-citation-markers'
 
 /** A row's blocks as it draws them, with Orca's stopped-send line in the reader's words. */
 export function nativeChatMessageRowBlocks(
@@ -24,7 +25,9 @@ export function nativeChatAgentRowWords(message: NativeChatMessage, t?: Translat
   // A thought heading a run reads inside it, so the row has no words of its own.
   return message.role === 'reasoning'
     ? ''
-    : deriveNativeChatRowContent(nativeChatMessageRowBlocks(message, t)).markdown
+    : withoutServerCitationMarkersInMarkdown(
+        deriveNativeChatRowContent(nativeChatMessageRowBlocks(message, t)).markdown
+      )
 }
 
 /** Whether an agent row draws images: a response with no words can still hold its turn's actions. */

@@ -17,6 +17,7 @@ import { NativeChatEventRow } from '../events/NativeChatEventRow'
 import { PULL_REQUEST_EVENT_PRESENTATION } from '../../../../../../shared/native-chat/transcript/notices/native-chat-pull-request-event'
 import { NativeChatMarkdown } from '../../markdown/NativeChatMarkdown'
 import { NativeChatCodeBlock } from '../../markdown/code/NativeChatCodeBlock'
+import { withoutServerCitationMarkersInMarkdown } from '../../../../../../shared/markdown/server-citation-markers'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
@@ -188,7 +189,7 @@ export function NativeChatNoticeRow({
         <CardContent className="px-4 text-sm leading-relaxed text-foreground">
           <NativeChatMarkdown
             rowKey={messageId === undefined ? undefined : `plan:${messageId}`}
-            content={block.text}
+            content={withoutServerCitationMarkersInMarkdown(block.text)}
             variant="document"
             renderCodeBlock={NativeChatCodeBlock}
             className="text-sm text-chat-foreground"

@@ -13,6 +13,7 @@ import {
 } from '../../../../../shared/automations/automation-chat-row'
 import { NativeChatMarkdown } from '../markdown/NativeChatMarkdown'
 import { NativeChatCodeBlock } from '../markdown/code/NativeChatCodeBlock'
+import { withoutServerCitationMarkersInMarkdown } from '../../../../../shared/markdown/server-citation-markers'
 import { useNativeChatVisualOwner } from '../media/visuals/native-chat-visual-owner'
 import { useNativeChatDisclosure } from '../messages/disclosure/native-chat-disclosure-store'
 import { useAutomationRunWording } from './automation-run-wording'
@@ -64,7 +65,7 @@ export function NativeChatAutomationResultRow({
     >
       <>
         <NativeChatMarkdown
-          content={note.result}
+          content={withoutServerCitationMarkersInMarkdown(note.result)}
           variant="document"
           renderCodeBlock={NativeChatCodeBlock}
           className="text-sm text-card-foreground"
